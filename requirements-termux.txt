@@ -1,0 +1,7 @@
+# Same as requirements.txt without psutil, which needs a compiler on Termux.
+# Network interfaces are then read with the `ip` command instead.
+requests>=2.31.0,<3.0
+phonenumbers>=8.13.0
+dnspython>=2.6.0
+python-dotenv>=1.0.1
+rich>=13.7.0
