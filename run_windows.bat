@@ -1,14 +1,11 @@
 @ECHO OFF
+setlocal EnableExtensions
 title ShockwaveTR 2.0
 
 cd /d "%~dp0"
 
-echo.
-echo ==========================================
-echo          SHOCKWAVETR 2.0
-echo          WINDOWS LAUNCHER
-echo ==========================================
-echo.
+call :colors
+call :banner
 
 where python >nul 2>nul
 
@@ -55,17 +52,59 @@ if not exist ".env" (
 )
 
 echo [3/3] Starting ShockwaveTR...
-echo.
+echo(
 
 ".venv\Scripts\python.exe" -m shockwavetr %*
 
-echo.
+echo(
 echo ShockwaveTR has stopped.
 pause
 exit /b 0
 
 :error
-echo.
+echo(
 echo [ERROR] Installation or startup failed.
 pause
 exit /b 1
+
+:colors
+rem Colour needs Windows 10 or newer. Anything unexpected leaves the banner plain.
+set "ESC="
+set "C1="
+set "C2="
+set "C3="
+set "C4="
+set "CM="
+set "CA="
+set "CB="
+set "RST="
+if defined NO_COLOR goto :eof
+ver | findstr /C:"Version 10.0" >nul || goto :eof
+for /F "delims=#" %%E in ('"prompt #$E# & for %%E in (1) do rem"') do set "ESC=%%E"
+if not defined ESC goto :eof
+if not "%ESC:~1%"=="" set "ESC=" & goto :eof
+set "C1=%ESC%[38;5;198m"
+set "C2=%ESC%[38;5;171m"
+set "C3=%ESC%[38;5;135m"
+set "C4=%ESC%[38;5;99m"
+set "CM=%ESC%[38;5;245m"
+set "CA=%ESC%[38;5;141m"
+set "CB=%ESC%[1;97m"
+set "RST=%ESC%[0m"
+goto :eof
+
+:banner
+rem Only the pipe and the less-than sign are special in the art, so each gets a caret in front.
+echo(
+echo(%C1%       ______ ______  _______ ___      _____ _   ______   _________%RST%
+echo(%C2%      / __/ // / __ \/ ___/ //_/ ^| /^| / / _ ^| ^| / / __/__/_  __/ _ \%RST%
+echo(%C3%     _\ \/ _  / /_/ / /__/ ,^<  ^| ^|/ ^|/ / __ ^| ^|/ / _//___// / / , _/%RST%
+echo(%C4%    /___/_//_/\____/\___/_/^|_^| ^|__/^|__/_/ ^|_^|___/___/    /_/ /_/^|_^|%RST%
+echo(
+echo(%CM%            PUBLIC INFORMATION     NETWORK ANALYSIS     OSINT%RST%
+echo(
+echo(%CA%                           @CODE BY PATPURALU%RST%
+echo(
+echo(%CB%                            WINDOWS LAUNCHER%RST%
+echo(
+goto :eof

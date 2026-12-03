@@ -51,6 +51,9 @@ class UITestCase(unittest.TestCase):
         theme.set_console(theme.make_console(
             file=stream, width=width or self.width, height=height or self.height,
             force_terminal=color, color_system="truecolor" if color else None,
+            # Rich calls a redirected Windows stdout a "legacy console", which would switch the icons to
+            # ASCII on a Windows CI runner. The tests state their terminal explicitly instead.
+            legacy_windows=False,
         ))
         self.stream = stream
 

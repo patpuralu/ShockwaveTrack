@@ -22,7 +22,7 @@ class TestReadmeLinks(unittest.TestCase):
 
     def test_every_local_file_it_references_exists(self):
         refs = set(re.findall(r'(?:src|srcset|href)="((?:docs|scripts)/[^"#]+)"', README))
-        refs |= set(re.findall(r"\]\(((?:docs|scripts)/[^)#]+|LICENSE)\)", README))
+        refs |= set(re.findall(r"\]\(((?:docs|scripts)/[^)#]+|LICENSE|SECURITY\.md|CONTRIBUTING\.md)\)", README))
 
         self.assertTrue(refs, "the README should reference its images")
 
@@ -105,6 +105,66 @@ class TestReadmeMatchesTheCode(unittest.TestCase):
     def test_the_readme_is_in_english(self):
         # The project is documented in English only.
         self.assertNotRegex(README, r"\b(instalación|configuración|ejemplo|usuario)\b")
+
+
+class TestCommunityFiles(unittest.TestCase):
+    """The files that fill GitHub's Issues, Pull requests and Security tabs."""
+
+    def read(self, path):
+        return (ROOT / path).read_text(encoding="utf-8")
+
+    def test_every_community_file_exists(self):
+        for path in (".github/ISSUE_TEMPLATE/bug_report.yml", ".github/ISSUE_TEMPLATE/feature_request.yml",
+                     ".github/ISSUE_TEMPLATE/platform_request.yml", ".github/ISSUE_TEMPLATE/config.yml",
+                     ".github/PULL_REQUEST_TEMPLATE.md", ".github/dependabot.yml", ".github/workflows/ci.yml",
+                     "SECURITY.md", "CONTRIBUTING.md", "LICENSE"):
+            with self.subTest(path=path):
+                self.assertTrue((ROOT / path).exists())
+
+    def test_bug_report_asks_for_the_doctor_output_and_warns_about_secrets(self):
+        bug = self.read(".github/ISSUE_TEMPLATE/bug_report.yml")
+
+        self.assertIn("shockwavetr doctor", bug)
+        self.assertIn("Never paste API keys", bug)
+
+    def test_blank_issues_are_off_and_security_goes_private(self):
+        config = self.read(".github/ISSUE_TEMPLATE/config.yml")
+
+        self.assertIn("blank_issues_enabled: false", config)
+        self.assertIn("/security/advisories/new", config)
+
+    def test_platform_request_matches_the_check_types_in_the_code(self):
+        from shockwavetr.modules.username_search import PLATFORMS
+
+        used = {config["check"] for config in PLATFORMS.values()}
+        template = self.read("CONTRIBUTING.md")
+
+        for check in used:
+            with self.subTest(check=check):
+                self.assertIn(f"`{check}`", template)
+
+    def test_contributing_commands_are_the_real_ones(self):
+        guide = self.read("CONTRIBUTING.md")
+
+        self.assertIn("python -m unittest discover -s tests -t .", guide)
+        self.assertIn("ruff check .", guide)
+        self.assertIn("requirements.txt", guide)
+
+    def test_the_security_policy_names_the_current_version(self):
+        self.assertIn(f"({settings.APP_VERSION})", self.read("SECURITY.md"))
+
+    def test_ci_has_least_privilege_and_covers_both_platforms(self):
+        ci = self.read(".github/workflows/ci.yml")
+
+        self.assertIn("contents: read", ci)
+        self.assertIn("windows-latest", ci)
+        self.assertIn("ubuntu-latest", ci)
+
+    def test_dependabot_watches_python_and_the_actions(self):
+        dependabot = self.read(".github/dependabot.yml")
+
+        self.assertIn('package-ecosystem: "pip"', dependabot)
+        self.assertIn('package-ecosystem: "github-actions"', dependabot)
 
 
 class TestLogo(unittest.TestCase):

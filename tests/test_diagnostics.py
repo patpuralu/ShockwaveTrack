@@ -2,6 +2,7 @@
 
 import socket
 import unittest
+from pathlib import Path
 from unittest import mock
 
 import requests
@@ -65,7 +66,10 @@ class TestChecks(UITestCase):
         with mock.patch.object(settings, "DATA_DIR", self.tmp.name):
             self.assertEqual(dx.check_data_folder()["state"], "ok")
 
-        with mock.patch.object(settings, "DATA_DIR", "/proc/nope/data"):
+        blocker = Path(self.tmp.name) / "blocker"
+        blocker.write_text("x")                      # a folder inside a file can't exist on any OS
+
+        with mock.patch.object(settings, "DATA_DIR", str(blocker / "data")):
             self.assertEqual(dx.check_data_folder()["state"], "bad")
 
     def test_whois_key(self):

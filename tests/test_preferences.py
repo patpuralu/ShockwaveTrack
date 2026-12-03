@@ -50,7 +50,11 @@ class TestPreferences(unittest.TestCase):
             preferences.set_value("nope", 1)
 
     def test_unwritable_location_does_not_raise(self):
-        with mock.patch.object(settings, "CONFIG_PATH", "/proc/nope/config.json"):
+        # A "folder" inside a regular file can't be created on any operating system.
+        blocker = Path(self.tmp.name) / "blocker"
+        blocker.write_text("x")
+
+        with mock.patch.object(settings, "CONFIG_PATH", str(blocker / "config.json")):
             self.assertFalse(preferences.set_value("theme", "mono"))
 
 

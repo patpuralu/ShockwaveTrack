@@ -188,7 +188,7 @@ cd ShockwaveTrack
 run_windows.bat         # Windows
 ```
 
-The launchers create a `.venv`, install what is missing and start the tool. Prefer to do it by hand? Pick your
+The launchers show the Shockwave banner (in colour on Windows 10+ and any modern terminal), create a `.venv`, install what is missing and start the tool. Prefer to do it by hand? Pick your
 platform:
 
 <details>
@@ -443,6 +443,8 @@ Query history is saved **in plain text** on your machine, and so are the reports
 Data returned by external services may be incomplete or inaccurate. IP geolocation is approximate, and phone
 location and carrier data describe the number range, not the person or the device.
 
+Found a security problem? Please report it privately: see [SECURITY.md](SECURITY.md).
+
 ---
 
 ## Development
@@ -470,6 +472,8 @@ ShockwaveTR/
 ```bash
 python -m unittest discover -s tests -t . -v
 ```
+
+Contributions are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md) first, and use the issue forms (they ask for the output of `shockwavetr doctor`).
 
 The suite runs offline: network calls are mocked, the TLS check is tested against a local server with a throw-away
 certificate (skipped when `openssl` is not available), the single-key reader runs in a real pseudo-terminal
