@@ -1,0 +1,5 @@
+# Normalise line endings: LF in the repo, CRLF only for Windows scripts.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh text eol=lf
