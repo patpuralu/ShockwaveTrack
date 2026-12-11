@@ -79,7 +79,7 @@ _current = "normal"
 _clean_scrollback = True
 
 # Erase saved lines (scrollback), erase the screen, move the cursor home.
-WIPE_SEQUENCE = "\x1b[3J\x1b[2J\x1b[H"
+WIPE_SEQUENCE = "\x1b[3J\x1b[H\x1b[2J"
 
 
 def _styles(mode):

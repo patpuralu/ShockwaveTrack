@@ -8,7 +8,7 @@ from shockwavetr.core import preferences
 from shockwavetr.ui import theme
 from tests.support import UITestCase
 
-WIPE = "\x1b[3J\x1b[2J\x1b[H"
+WIPE = "\x1b[3J\x1b[H\x1b[2J"
 
 
 class TestClearScreen(UITestCase):
