@@ -1,0 +1,81 @@
+name: Bug report
+description: Something does not work the way it should
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this.
+
+        The fastest way to get it fixed is to include the output of `shockwavetr doctor`
+        (or **Diagnostics**, key `d`, in the menu).
+
+        **Never paste API keys, and remove personal data** (real names, phone numbers, private IPs) from anything you share.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect and what happened instead?
+      placeholder: "I ran the domain lookup on example.com and the TLS panel showed..."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `shockwavetr domain example.com`
+        2. Press `s`
+        3. ...
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows 11
+        - Windows 10
+        - Ubuntu / Debian
+        - Other Linux
+        - macOS
+        - Termux (Android)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: terminal
+    attributes:
+      label: Terminal
+      description: "Windows Terminal, cmd, PowerShell, GNOME Terminal, iTerm2, Termux..."
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      description: "Output of `python --version`"
+      placeholder: "3.12.3"
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `shockwavetr doctor`
+      description: Paste it as is. It lists your dependencies, terminal capabilities and Internet checks.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot or extra output
+      description: Drag an image here if the problem is visual (broken layout, wrong colours, odd characters).
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues
+          required: true
+        - label: I removed API keys and personal data from everything I pasted
+          required: true

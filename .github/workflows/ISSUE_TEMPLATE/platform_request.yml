@@ -1,0 +1,54 @@
+name: New platform for Username Search
+description: Ask for a site to be added to the username search
+title: "[Platform]: "
+labels: ["enhancement", "username-search"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A platform can only be marked **FOUND** when the site gives a different answer for profiles that exist and
+        profiles that do not. Without that, it is listed as **CHECK MANUALLY**. The details below decide which one it is.
+  - type: input
+    id: name
+    attributes:
+      label: Platform name
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Profile URL pattern
+      description: Use `{}` where the username goes.
+      placeholder: "https://example.com/u/{}"
+    validations:
+      required: true
+  - type: input
+    id: exists
+    attributes:
+      label: A username that exists
+      description: A public account, for example the platform's own official account.
+    validations:
+      required: true
+  - type: dropdown
+    id: missing
+    attributes:
+      label: What does a profile that does NOT exist return?
+      description: Open a made-up username in a private window, or use `curl -I`.
+      options:
+        - HTTP 404
+        - HTTP 200 with a page that says the user was not found
+        - HTTP 200 or a login page for everything
+        - I do not know
+    validations:
+      required: true
+  - type: input
+    id: marker
+    attributes:
+      label: Text that appears on the "not found" page
+      description: Only if the answer above is "HTTP 200 with a page that says...".
+  - type: input
+    id: rules
+    attributes:
+      label: Username rules
+      description: Allowed characters and length, if the platform documents them.
+      placeholder: "3-20 characters: letters, digits, underscore"
