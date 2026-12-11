@@ -111,8 +111,12 @@ main() {
     fi
 
     if [ ! -f ".env" ]; then
-        cp .env.example .env
-        echo "      Created a local .env file (optional settings)."
+        if [ -f ".env.example" ]; then
+            cp .env.example .env
+            echo "      Created a local .env file (optional settings)."
+        else
+            echo "[INFO] .env.example not found; using built-in defaults."
+        fi
     fi
 
     echo "[3/3] Starting ShockwaveTR..."

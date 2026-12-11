@@ -184,8 +184,12 @@ Displays your public IP and full local network details:
 git clone https://github.com/patpuralu/ShockwaveTrack.git
 cd ShockwaveTrack
 
-./run_linux.sh          # Linux / macOS
-run_windows.bat         # Windows
+# Linux / macOS
+chmod +x run_linux.sh
+./run_linux.sh
+
+# Windows (Command Prompt)
+run_windows.bat
 ```
 
 The launchers show the Shockwave banner (in colour on Windows 10+ and any modern terminal), create a `.venv`, install what is missing and start the tool. Prefer to do it by hand? Pick your
@@ -226,6 +230,16 @@ python -m shockwavetr
 ```
 
 Run these `python -m pip` commands after activating `.venv`. Avoid using `sudo pip` or forcing installation into the system Python.
+
+### Optional configuration
+
+The repository includes `.env.example` in its root directory. The Linux launcher copies it to `.env` when the example file is present. You can also create the file manually:
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` to add optional settings such as `WHOISXML_API_KEY`. Never commit `.env` or publish API keys; `.gitignore` excludes the private `.env` file while keeping `.env.example` tracked.
 
 </details>
 
